@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kanz Bakery - handcrafted cakes, pastries, breads, and catering for memorable celebrations." />
+  <title>Kanz Bakery | Artisan Bakery & Catering</title>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Kanz Bakery home">
+        <span class="brand-mark">KB</span>
+        <span>Kanz Bakery</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart <span class="cart-count" id="navCartCount">0</span></a>
+        <a href="#catering">Catering</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Fresh from the oven every morning</p>
+        <h1>Elegant artisan bakes for everyday joy and grand celebrations.</h1>
+        <p class="hero-copy">Kanz Bakery blends classic recipes with modern flavors, serving warm breads, delicate pastries, celebration cakes, and thoughtful catering packages.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">Order Now</a>
+          <a class="btn btn-secondary" href="#catering">Plan Catering</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80" alt="Assorted artisan pastries on a bakery counter" />
+        <div class="floating-note">
+          <strong>Today’s favorite</strong>
+          <span>Honey Almond Croissant</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro reveal" aria-label="Bakery introduction">
+      <div>
+        <p class="eyebrow">Welcome to Kanz Bakery</p>
+        <h2>Warm flavors, polished presentation, and service that feels personal.</h2>
+      </div>
+      <p>Whether you are picking up breakfast, surprising someone with dessert, or feeding a full event, our team prepares every order with premium ingredients and careful attention to detail.</p>
+    </section>
+
+    <section class="section about reveal" id="about">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Baker preparing fresh bread dough" />
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">About Us</p>
+        <h2>Made by hand, inspired by family tables.</h2>
+        <p>Kanz Bakery was created for people who believe baked goods should be beautiful, comforting, and memorable. Our bakers combine traditional techniques with seasonal touches to craft desserts and breads that fit both casual mornings and once-in-a-lifetime events.</p>
+        <div class="stats">
+          <span><strong>24+</strong> daily items</span>
+          <span><strong>4.8</strong> average rating</span>
+          <span><strong>7 days</strong> open weekly</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Our Menu</p>
+        <h2>Browse, rate, and add your favorites.</h2>
+        <p>Select a category, choose quantities, and build your cart. Your cart and ratings are saved on this device.</p>
+      </div>
+      <div class="category-tabs reveal" id="categoryTabs" aria-label="Menu categories"></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section cart-section reveal" id="cart">
+      <div class="section-heading">
+        <p class="eyebrow">Shopping Cart</p>
+        <h2>Your bakery box</h2>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems"></div>
+        <aside class="cart-summary" aria-label="Cart summary">
+          <h3>Order Summary</h3>
+          <div class="summary-line"><span>Items</span><span id="summaryItems">0</span></div>
+          <div class="summary-line total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+          <button class="btn btn-primary full-width" id="checkoutBtn" type="button">Review Order</button>
+          <button class="btn btn-ghost full-width" id="clearCartBtn" type="button">Clear Cart</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section catering reveal" id="catering">
+      <div class="section-heading">
+        <p class="eyebrow">Bulk Orders & Catering</p>
+        <h2>Tell us about your event.</h2>
+        <p>Submit a catering request and our team will contact you to confirm details, availability, and final pricing.</p>
+      </div>
+      <form class="catering-form" id="cateringForm" novalidate>
+        <div class="form-grid">
+          <label>Event Date<input type="date" name="eventDate" required /></label>
+          <label>Event Time<input type="time" name="eventTime" required /></label>
+          <label>Event Type<select name="eventType" required><option value="">Choose one</option><option>Wedding</option><option>Birthday</option><option>Corporate</option><option>Family Gathering</option><option>Other</option></select></label>
+          <label>Expected Guests<input type="number" name="guests" min="1" max="1000" placeholder="75" required /></label>
+        </div>
+        <fieldset>
+          <legend>Select bakery items and quantities</legend>
+          <div class="catering-items" id="cateringItems"></div>
+        </fieldset>
+        <div class="form-grid">
+          <label>Full Name<input type="text" name="name" minlength="2" placeholder="Your name" required /></label>
+          <label>Phone<input type="tel" name="phone" pattern="^[0-9+()\-\s]{7,20}$" placeholder="(555) 123-4567" required /></label>
+          <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label>Delivery Address<input type="text" name="address" minlength="5" placeholder="Street, city, state" required /></label>
+        </div>
+        <label>Additional Notes<textarea name="notes" rows="4" placeholder="Flavor requests, allergies, delivery details..."></textarea></label>
+        <p class="form-message" id="formMessage" role="status"></p>
+        <button class="btn btn-primary" type="submit">Send Catering Request</button>
+      </form>
+    </section>
+
+    <section class="section contact reveal" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Visit Kanz Bakery</h2>
+        <p>123 Golden Crust Avenue, Suite 5<br />Sweetvale, CA 90210</p>
+        <p><strong>Phone:</strong> <a href="tel:+15550192837">(555) 019-2837</a><br /><strong>Email:</strong> <a href="mailto:hello@kanzbakery.example">hello@kanzbakery.example</a></p>
+      </div>
+      <div class="hours-card">
+        <h3>Opening Hours</h3>
+        <p>Monday - Friday: 7:00 AM - 7:00 PM</p>
+        <p>Saturday: 8:00 AM - 8:00 PM</p>
+        <p>Sunday: 8:00 AM - 4:00 PM</p>
+        <div class="socials" aria-label="Social media links">
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Kanz Bakery. Baked with love.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
